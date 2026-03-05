@@ -1,0 +1,59 @@
+========================================================================
+                  CHANGELOG SISTEM CBT (COMPUTER BASED TEST)
+========================================================================
+Dokumen ini mencatat riwayat pembaruan, perbaikan bug, dan penambahan
+fitur baru pada sistem.
+
+Keterangan Status:
+- [DRAFT/PROSES] : Masih dikerjakan atau diuji coba.
+- [FINAL/STABLE] : Selesai diuji, tidak ada error, dan siap digunakan.
+========================================================================
+
+[28-02-2026] - Versi 1.1.0 - Status: FINAL / STABLE
+------------------------------------------------------------------------
+# MODUL UJIAN SISWA (Layar Kerjakan Tes)
+  + [ADD] Anti-Cheat System: Deteksi otomatis pemindahan tab browser, minimize, dan Layar Belah (Split Screen) / Aplikasi Melayang.
+  + [ADD] Auto-Lock Akun: Akun peserta otomatis terkunci jika terdeteksi curang sebanyak 3 kali.
+  + [ADD] Timer Hentikan Tes: Tombol "Hentikan Tes" dikunci (disabled) dan hanya akan aktif pada 15 MENIT TERAKHIR sebelum waktu ujian habis.
+  + [ADD] Smart Warning: Muncul pop-up peringatan jika peserta menekan tombol "Hentikan Tes" namun masih ada soal yang belum dijawab.
+
+# MODUL MANAJEMEN SOAL & ADMIN
+  + [ADD] Hapus Massal (Bulk Delete): Fitur centang (checkbox) multi-select dan eksekusi "Hapus Terpilih" untuk menghapus banyak soal sekaligus secara cepat.
+  + [ADD] Smart Auto-Refresh: Tabel "Hasil Tes" otomatis memuat ulang (refresh) setiap 3 menit. Fitur ini otomatis terjeda (pause) jika admin sedang mencentang checkbox peserta.
+  + [ADD] Support Font Arab (Amiri): Integrasi font khusus Arab yang otomatis berukuran lebih besar, jelas, dan tersusun Rata Kanan (RTL) di layar siswa, kotak CKEditor admin, dan layar konfirmasi.
+  + [ADD] Support LaTeX (MathJax): Sistem merender rumus matematika dengan sempurna di semua sisi (Siswa maupun preview Admin).
+
+# PERBAIKAN BUG (BUG FIXES)
+  * [FIX] Bug Import Word (Encoding): Memperbaiki huruf Arab yang hancur menjadi simbol aneh saat di-import dari Ms. Word (menambahkan konversi UTF-8 ke HTML-Entities).
+  * [FIX] Bug Import Word (Crash/Timeout): Memperbaiki masalah loading super lama dan error "Unexpected token JSON" saat meng-import soal bergambar. Metode pemecahan Base64 diganti menjadi jauh lebih ringan.
+  * [FIX] Editor CKEditor Blank: Mengembalikan kotak editor yang sempat hilang akibat konflik plugin RTL, diganti dengan metode injeksi CSS yang 100% aman.
+
+========================================================================
+
+[24-02-2026 s/d 25-02-2026] - Versi 1.0.0 - Status: FINAL / STABLE
+------------------------------------------------------------------------
+  + [ADD] Setup dan testing awal pengembangan Computer Based Test (CBT).
+  + [ADD] Pembuatan konektivitas database dan manajemen subdomain.
+  + [ADD] Implementasi Load Testing dengan JMeter.
+  + [ADD] Diskusi awal struktur manajemen Modul dan Topik Mata Pelajaran.
+
+========================================================================
+* PENTING: Selalu lakukan backup file inti (.php) dan Database SQL 
+  setiap kali sebelum menerapkan status [FINAL] ke server sekolah.
+========================================================================
+
+[02-03-2026] - Versi 1.2.0 - Status: FINAL / STABLE
+------------------------------------------------------------------------
+# MODUL UJIAN SISWA (tes_kerjakan_view.php)
+  + [ADD] Kunci Waktu "Hentikan Tes": Tombol untuk mengakhiri ujian dikunci dan baru aktif pada 15 MENIT TERAKHIR sisa waktu ujian.
+  + [ADD] Konfirmasi 2 Lapis (Double Modal): Menambahkan pop-up peringatan berwarna oranye jika peserta mengklik "Hentikan Tes" namun masih ada soal yang belum dijawab.
+  * [FIX] Patch Keamanan Anti-Cheat (Loophole): Menutup celah di mana peserta bisa mengakali sistem dengan membiarkan pop-up konfirmasi terbuka untuk mencari jawaban. Anti-Cheat kini aktif 100% mengawasi layar, menutup paksa pop-up, dan memberikan peringatan jika layar terbelah atau pindah tab.
+  * [FIX] Pencegahan Glitch/Freeze UI: Menambahkan jeda waktu (timeout) dan gembok sistem (flag) saat penutupan pop-up sebelum peringatan Anti-Cheat muncul agar layar tidak macet dan tidak terjadi peringatan ganda (loop alert).
+
+# MODUL HASIL TES (tes_hasil_view.php & Tes_hasil.php)
+  + [ADD] Smart Auto-Refresh: Tabel "Hasil Tes" otomatis memuat ulang data secara real-time setiap 3 menit. Auto-refresh otomatis terjeda (pause) jika admin sedang mencentang nama peserta.
+  + [ADD] Filter Status Lengkap: Menambahkan opsi filter "Semua Status" dan "Peserta Selesai Tes" pada menu dropdown untuk pencarian peserta.
+  * [FIX] Bug Data Hilang (Controller): Memperbaiki logika Controller agar nilai peserta yang sudah berstatus "Selesai" tetap bisa ditarik ke dalam tabel dan tidak disembunyikan oleh sistem.
+  * [FIX] Rentang Waktu Default: Memperlebar jangkauan kalender default dari mundur 1 hari menjadi 7 hari ke belakang agar riwayat nilai ujian tidak cepat lenyap dari layar pemantauan.
+
+========================================================================
